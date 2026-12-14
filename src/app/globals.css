@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1f1a;
+  --color-forest: #0f3d2e;
+  --color-forest-2: #145240;
+  --color-pine: #1e6b52;
+  --color-gold: #c9a24a;
+  --color-gold-2: #e3c47a;
+  --color-cream: #f7f2e7;
+  --color-paper: #fffdf8;
+  --color-sand: #ece3cf;
+  --color-muted: #5d6b65;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), "Jameel Noori Nastaleeq", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.urdu,
+[lang="ur"] {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(201, 162, 74, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.rule-gold {
+  height: 2px;
+  width: 56px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+
+@keyframes ayesha-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.pulse-ring::before,
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-gold);
+  animation: ayesha-pulse 2s ease-out infinite;
+}
+.pulse-ring::after {
+  animation-delay: 1s;
+}
+
+@keyframes bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.voice-bar {
+  animation: bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .voice-bar, .pulse-ring::before, .pulse-ring::after { animation: none; }
+  html { scroll-behavior: auto; }
+}
